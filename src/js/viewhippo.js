@@ -41,8 +41,7 @@ export const THEMES = ["system", "light", "dark"];
 
 /**
  * The API over an app with load(text, name) → Promise, a `text` getter and
- * setTheme(theme)
- * and showAbout().
+ * setTheme(theme) and showAbout().
  */
 export function createHippoViewer(app) {
   return {

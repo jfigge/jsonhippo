@@ -35,7 +35,7 @@ const DEFAULTS = Object.freeze({
   schemaDraft: "2020-12", // "2020-12" | "07"
   schemaRequired: "1", // "1" | "0" — list the keys every sample has as required
   schemaFormat: "json", // "json" | "yaml" — how the schema is written out
-  tab: "tree", // "tree" | "text" | "schema" — the tab to open on; Diff starts empty, so it is not one
+  tab: "text", // "tree" | "text" | "schema" — the tab to open on; Diff starts empty, so it is not one
 });
 
 const ALLOWED = Object.freeze({

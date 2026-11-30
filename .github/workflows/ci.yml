@@ -1,0 +1,73 @@
+name: CI
+
+# The gate in front of every release, run on every push to main, on pull
+# requests, and by hand. YamlHippo's ci.yml is this same workflow plus the
+# official YAML test suite.
+#
+# There is no release job here, and that is deliberate:
+#
+#   the site     `make site` copies the app into hippoherd's website/jsonhippo/.
+#                It is committed and pushed there after review, and hippoherd's
+#                deploy-site.yml publishes it to hippoherd.com/jsonhippo/.
+#   the desktop  ViewHippo, the herd's shared desktop app, packages that same
+#                website/jsonhippo/ and is released from hippoherd
+#                (its release.yml).
+#
+# `make site` runs `make check` first; this workflow keeps main green so that
+# gate never surprises anyone.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: {}
+
+# Least privilege: no job writes to the repository.
+permissions:
+  contents: read
+
+# A newer push to the same ref supersedes the run in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22"
+
+jobs:
+  # ── The web app's own checks: the same gate `make site` runs ────────────────
+  check:
+    name: Lint, validate & test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: make check
+        run: make check
+
+  # ── What `make site` would publish ──────────────────────────────────────────
+  # The exact dist/ that `make site` copies into hippoherd, kept as a run
+  # artifact so a pull request's build can be downloaded and tried first.
+  dist:
+    name: Build dist/
+    needs: [check]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+
+      - name: make dist
+        run: make dist
+
+      - name: Upload dist/
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: jsonhippo-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
