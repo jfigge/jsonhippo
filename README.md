@@ -28,7 +28,7 @@ real differences stand out.
 Plus **warnings** for JSON that is valid but suspect (duplicate keys, empty
 keys, numbers that lose precision), a **Schema** tab with the JSON Schema
 inferred from a sample, format and minify that keep every digit and key order,
-copy path, copy value, light and dark themes, and large-file handling. Nothing is uploaded:
+copy as YAML, copy path, copy value, light and dark themes, and large-file handling. Nothing is uploaded:
 it is a static page and all the work happens in the browser.
 
 See **[docs/USAGE.md](docs/USAGE.md)** for the user guide and the reference of
@@ -101,7 +101,7 @@ source of truth: ViewHippo never holds a copy of the viewer's code of its own.
 - **No parsing library, and no `JSON.parse` / `JSON.stringify` in `src/`.**
   The custom parser is the source of truth; ESLint enforces this. Tests use
   `JSON.parse` as an oracle.
-- **The parser, smart paste, formatter, tree search, linter, schema
+- **The parser, smart paste, formatter, YAML export, tree search, linter, schema
   inference and the diff engine are pure JS** — no DOM, no jQuery — so they run under `node --test`. ESLint
   gives those files no browser globals, so a stray `document` or `$` fails the
   lint.
@@ -120,6 +120,7 @@ src/
       errors.js           JsonHippoError and how tokens and characters are described
     smart-paste.js        detect and unescape escaped JSON
     formatter.js          pretty-print / minify from the AST
+    yaml-export.js        Copy as YAML, from the AST
     json-path.js          write paths; read $.path filter queries
     text-view.js          Text tab: textarea, virtual gutter, error marker
     status-bar.js         the status bar: summary, or the error and its jump links
@@ -149,7 +150,7 @@ src/
   img/                    the JsonHippo mark (SVG, and a 512 px PNG)
 test/
   *.test.js               tokenizer, parser, parser errors, smart paste,
-                          formatter, tree search, lint, schema, diff,
+                          formatter, YAML export, tree search, lint, schema, diff,
                           diff alignment, diff session
   fixtures/valid/         valid samples (compared against JSON.parse)
   fixtures/invalid/       one or more samples per error code; positions in
@@ -174,7 +175,7 @@ docs/
   well short of the 10,000-level depth guard. Nested containers are pushed
   onto an explicit stack instead, which is also exactly what the error
   messages need (the path, and the chain of unclosed containers). The
-  formatter, the tree search and the tree's bulk renders are iterative for the
+  formatter, the YAML export, the tree search and the tree's bulk renders are iterative for the
   same reason.
 - **The large fixtures are generated, not committed.** A seeded PRNG makes the
   5 MB documents identical on every run, so tests can assert exact lines and
