@@ -22,7 +22,7 @@
 
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
-import { createHippoViewer, installHippoViewer } from "../src/js/viewhippo.js";
+import { createHippoViewer, installHippoViewer, textChanged } from "../src/js/viewhippo.js";
 
 /** The three things the API needs from the App, recorded. */
 function fakeApp(text = "") {
@@ -30,12 +30,16 @@ function fakeApp(text = "") {
     text,
     theme: "system",
     loads: [],
+    abouts: 0,
     async load(t, name) {
       this.loads.push({ text: t, name });
       this.text = t;
     },
     setTheme(theme) {
       this.theme = theme;
+    },
+    showAbout() {
+      this.abouts++;
     },
   };
 }
@@ -125,6 +129,14 @@ describe("setTheme", () => {
   });
 });
 
+describe("showAbout", () => {
+  test("opens the App's About, and returns nothing to clone", () => {
+    const app = fakeApp();
+    assert.equal(createHippoViewer(app).showAbout(), undefined);
+    assert.equal(app.abouts, 1);
+  });
+});
+
 describe("installHippoViewer", () => {
   test("sets hippoViewer before announcing hippoviewer-ready", () => {
     const target = new EventTarget();
@@ -135,5 +147,20 @@ describe("installHippoViewer", () => {
     installHippoViewer(fakeApp(), target);
     assert.equal(typeof seen?.load, "function");
     assert.equal(seen, target.hippoViewer);
+  });
+});
+
+describe("textChanged", () => {
+  test("tells ViewHippo's bridge, when there is one", () => {
+    let calls = 0;
+    textChanged({ changed: () => calls++ });
+    textChanged({ changed: () => calls++ });
+    assert.equal(calls, 2);
+  });
+
+  test("does nothing without one: a browser tab, or an older ViewHippo", () => {
+    assert.doesNotThrow(() => textChanged(undefined));
+    assert.doesNotThrow(() => textChanged({}));
+    assert.doesNotThrow(() => textChanged());
   });
 });

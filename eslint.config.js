@@ -52,6 +52,7 @@ export default [
       "src/js/parser/**/*.js",
       "src/js/smart-paste.js",
       "src/js/formatter.js",
+      "src/js/yaml-export.js",
       "src/js/json-path.js",
       "src/js/tree-search.js",
       "src/js/diff/**/*.js",

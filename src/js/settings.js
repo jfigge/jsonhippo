@@ -34,6 +34,8 @@ const DEFAULTS = Object.freeze({
   lint: "1", // "1" | "0" — warnings for valid but suspect JSON
   schemaDraft: "2020-12", // "2020-12" | "07"
   schemaRequired: "1", // "1" | "0" — list the keys every sample has as required
+  schemaFormat: "json", // "json" | "yaml" — how the schema is written out
+  tab: "tree", // "tree" | "text" | "schema" — the tab to open on; Diff starts empty, so it is not one
 });
 
 const ALLOWED = Object.freeze({
@@ -43,6 +45,8 @@ const ALLOWED = Object.freeze({
   lint: ["1", "0"],
   schemaDraft: ["2020-12", "07"],
   schemaRequired: ["1", "0"],
+  schemaFormat: ["json", "yaml"],
+  tab: ["tree", "text", "schema"],
 });
 
 export class Settings {
@@ -118,6 +122,23 @@ export class Settings {
 
   set schemaRequired(on) {
     this.set("schemaRequired", on ? "1" : "0");
+  }
+
+  get schemaFormat() {
+    return this.get("schemaFormat");
+  }
+
+  set schemaFormat(value) {
+    this.set("schemaFormat", value);
+  }
+
+  get tab() {
+    return this.get("tab");
+  }
+
+  /** A tab that is not remembered (Diff) is ignored, and the last one kept. */
+  set tab(value) {
+    this.set("tab", value);
   }
 }
 

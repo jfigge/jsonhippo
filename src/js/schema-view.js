@@ -20,7 +20,7 @@
 /**
  * schema-view.js — the Schema tab: a JSON Schema inferred from the JSON in
  * the Text tab (schema/infer.js), in a read-only editor with a line-number
- * gutter, and the two options it is inferred with.
+ * gutter, and the options it is inferred and written with.
  *
  * The JSON itself is never touched. app.js hands over the current parse each
  * time the tab is shown, and the schema is inferred again only when that
@@ -33,13 +33,22 @@
 
 import { inferSchema, MAX_SCHEMA_DEPTH } from "./schema/infer.js";
 import { format, INDENTS } from "./formatter.js";
+import { toYaml, YAML_INDENTS } from "./yaml-export.js";
 import { copyText, flashButton, formatCount } from "./util.js";
+
+/**
+ * The schema (an AST) as text: JSON, or YAML when `as` is "yaml". `indent` is
+ * the Indent setting ("2" | "4" | "tab"); YAML has no tabs, so tab writes 2.
+ */
+export function writeSchema(schema, { as = "json", indent = "2" } = {}) {
+  return as === "yaml" ? toYaml(schema, { indent: YAML_INDENTS[indent] }).text : format(schema, { indent: INDENTS[indent] });
+}
 
 export class SchemaView {
   /**
    * @param panel     the Schema tab's <section>
    * @param options   {
-   *   settings: Settings  — the draft, required keys and indent to write it with
+   *   settings: Settings  — the draft, required keys, format and indent to write it with
    *   onGoToError()       — show the JSON's parse error in the Text tab
    * }
    */
@@ -55,10 +64,11 @@ export class SchemaView {
     this.notice = panel.querySelector(".jh-notice");
     this.message = panel.querySelector(".jh-schema-message");
     this.copyButton = panel.querySelector('[data-schema="copy"]');
+    this.formatSelect = panel.querySelector("#jh-schema-format");
     this.draft = panel.querySelector("#jh-schema-draft");
     this.required = panel.querySelector("#jh-schema-required");
 
-    this.source = null; // { ast, draft, required, indent } the shown schema was inferred from
+    this.source = null; // { ast, draft, required, indent, as } the shown schema was inferred from
     this.lineCount = 1;
     this.renderQueued = false;
 
@@ -76,17 +86,18 @@ export class SchemaView {
     const draft = this.settings.schemaDraft;
     const required = this.settings.schemaRequired;
     const indent = this.settings.indent;
+    const as = this.settings.schemaFormat;
     const s = this.source;
-    if (s && s.ast === ast && s.draft === draft && s.required === required && s.indent === indent) return;
+    if (s && s.ast === ast && s.draft === draft && s.required === required && s.indent === indent && s.as === as) return;
 
     const { schema, depthLimited } = inferSchema(ast, { draft, required });
-    this.output.value = format(schema, { indent: INDENTS[indent] });
+    this.output.value = writeSchema(schema, { as, indent });
     // A different document starts at the top; a changed option keeps the place.
     if (s?.ast !== ast) {
       this.output.scrollTop = 0;
       this.output.scrollLeft = 0;
     }
-    this.source = { ast, draft, required, indent };
+    this.source = { ast, draft, required, indent, as };
 
     this.notice.textContent = depthLimited ? `Below depth ${formatCount(MAX_SCHEMA_DEPTH)} the schema gives types only.` : "";
     this.notice.hidden = !depthLimited;
@@ -130,6 +141,12 @@ export class SchemaView {
   }
 
   bindEvents() {
+    this.formatSelect.value = this.settings.schemaFormat;
+    this.formatSelect.addEventListener("change", () => {
+      this.settings.schemaFormat = this.formatSelect.value;
+      this.refresh();
+    });
+
     this.draft.value = this.settings.schemaDraft;
     this.draft.addEventListener("change", () => {
       this.settings.schemaDraft = this.draft.value;
