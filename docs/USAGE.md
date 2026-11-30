@@ -6,6 +6,9 @@ errors are shown; **Tree** is where you explore it; **Schema** shows a
 side. Valid JSON is also checked for likely mistakes (**warnings**). Everything happens in your browser: nothing you paste or load is
 uploaded anywhere.
 
+JsonHippo opens on the tab you used last — Tree, Text or Schema. Diff starts
+empty, so it is never the one it opens on.
+
 ## Getting JSON in
 
 - **Paste** into the Text tab, or type.
@@ -190,16 +193,18 @@ becomes
 
 (laid out more compactly here than Format writes it).
 
-Two options sit in the Schema toolbar, and changing either infers the schema
-again:
+Three options sit in the Schema toolbar, and changing any of them writes the
+schema again:
 
+- **As JSON / As YAML**: the same schema, written as JSON (the default) or as
+  YAML — for an OpenAPI file or any other tool that takes its schemas in YAML.
 - **Draft**: 2020-12 (the default) or draft-07. Only the `$schema` line
   differs; everything else is written the same way in both.
 - **Required keys**: untick it to leave out every `"required"` list, making
   every property optional.
 
-Both are remembered. The schema is indented like Format (the **Indent** choice
-in the Text toolbar).
+All three are remembered. The schema is indented like Format (the **Indent**
+choice in the Text toolbar; YAML has no tabs, so Tab writes YAML with 2 spaces).
 
 ## The tree
 

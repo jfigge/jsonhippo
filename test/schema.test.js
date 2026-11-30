@@ -22,6 +22,7 @@ import assert from "node:assert/strict";
 import { parse, MAX_DEPTH } from "../src/js/parser/parser.js";
 import { format } from "../src/js/formatter.js";
 import { inferSchema, DRAFTS } from "../src/js/schema/infer.js";
+import { writeSchema } from "../src/js/schema-view.js";
 import { makeDeep, makeLargeText } from "./fixtures/generate.js";
 import { bestTime, fixtures } from "./helpers.js";
 
@@ -183,5 +184,41 @@ describe("large and deep documents", () => {
     assert.ok(ms < 300, `took ${ms.toFixed(0)} ms`);
     const s = JSON.parse(format(inferSchema(ast).schema));
     assert.ok(validates(s, JSON.parse(makeLargeText(5 * 1024 * 1024, 42))));
+  });
+});
+
+describe("writing the schema out", () => {
+  const schema = () => inferSchema(parse('{"name":"x","tags":["a"]}').ast).schema;
+
+  test("as JSON by default, indented like Format", () => {
+    assert.equal(writeSchema(schema()), format(schema()));
+    assert.match(writeSchema(schema(), { indent: "4" }), /^\{\n {4}"\$schema"/);
+  });
+
+  test("as YAML, the same schema", () => {
+    const yaml = writeSchema(schema(), { as: "yaml" });
+    assert.equal(
+      yaml,
+      [
+        "$schema: https://json-schema.org/draft/2020-12/schema",
+        "type: object",
+        "properties:",
+        "  name:",
+        "    type: string",
+        "  tags:",
+        "    type: array",
+        "    items:",
+        "      type: string",
+        "required:",
+        "  - name",
+        "  - tags",
+        "",
+      ].join("\n"),
+    );
+  });
+
+  test("YAML has no tabs: the Tab indent writes 2 spaces", () => {
+    assert.equal(writeSchema(schema(), { as: "yaml", indent: "tab" }), writeSchema(schema(), { as: "yaml", indent: "2" }));
+    assert.ok(!writeSchema(schema(), { as: "yaml", indent: "tab" }).includes("\t"));
   });
 });

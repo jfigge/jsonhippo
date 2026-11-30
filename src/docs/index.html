@@ -89,6 +89,9 @@ compares two documents side by side.</p>
 <p>Valid JSON is also checked for likely mistakes (<strong>warnings</strong>). Everything
 happens in your browser: nothing you paste or load is uploaded anywhere.</p>
 
+<p>JsonHippo opens on the tab you used last — Tree, Text or Schema. Diff starts
+empty, so it is never the one it opens on.</p>
+
 <!-- ─────────────────────────────────────────────────────────────────────── -->
 <section aria-labelledby="getting-json-in">
 <h2 id="getting-json-in">Getting JSON in</h2>
@@ -316,18 +319,20 @@ with <strong>Go to error</strong>.</p>
 
 <p>(laid out more compactly here than Format writes it).</p>
 
-<p>Two options sit in the Schema toolbar, and changing either infers the schema
-again:</p>
+<p>Three options sit in the Schema toolbar, and changing any of them writes the
+schema again:</p>
 
 <ul>
+  <li><strong>As JSON / As YAML</strong>: the same schema, written as JSON (the default) or as
+    YAML — for an OpenAPI file or any other tool that takes its schemas in YAML.</li>
   <li><strong>Draft</strong>: 2020-12 (the default) or draft-07. Only the <code>$schema</code> line
     differs; everything else is written the same way in both.</li>
   <li><strong>Required keys</strong>: untick it to leave out every <code>"required"</code> list,
     making every property optional.</li>
 </ul>
 
-<p>Both are remembered. The schema is indented like Format (the <strong>Indent</strong> choice
-in the Text toolbar).</p>
+<p>All three are remembered. The schema is indented like Format (the <strong>Indent</strong>
+choice in the Text toolbar; YAML has no tabs, so Tab writes YAML with 2 spaces).</p>
 </section>
 
 <!-- ─────────────────────────────────────────────────────────────────────── -->
