@@ -611,7 +611,7 @@ if (!window.jQuery) {
   try {
     await loadScript("vendor/jquery.min.js");
   } catch (err) {
-    console.error("JsonHippo: jQuery could not be loaded from the CDN or locally.", err);
+    console.error("Json Hippo: jQuery could not be loaded from the CDN or locally.", err);
   }
 }
 
@@ -619,6 +619,6 @@ if (window.jQuery) {
   installHippoViewer(new App());
 } else {
   const status = document.getElementById("jh-status");
-  status.textContent = "JsonHippo could not load jQuery, so it cannot start. Check that vendor/jquery.min.js is being served.";
+  status.textContent = "Json Hippo could not load jQuery, so it cannot start. Check that vendor/jquery.min.js is being served.";
   status.className = "jh-status jh-status--error";
 }

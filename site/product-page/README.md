@@ -1,6 +1,6 @@
-# JsonHippo product page (parked)
+# Json Hippo product page (parked)
 
-A marketing page for JsonHippo, written in hippoherd.com's style: a hero, the
+A marketing page for Json Hippo, written in hippoherd.com's style: a hero, the
 three differentiators with screenshots, the everyday tools, the credit to
 jsonviewer.stack.hu, and links. **It is not published.**
 
@@ -10,7 +10,7 @@ publishes it; see the main README), and the page in front of it on the herd's
 site is hippoherd's own, generated at
 [hippoherd.com/jsonhippo/about](https://hippoherd.com/jsonhippo/about/) like
 every other hippo's. This page is kept for when
-JsonHippo has a home of its own, such as jsonhippo.com, which would want a
+Json Hippo has a home of its own, such as jsonhippo.com, which would want a
 landing page in front of the app.
 
 | File | |
@@ -32,5 +32,5 @@ On a site of its own, the page needs:
   `jsonhippo.com` links checked;
 - its nav dropdown, footer and previous/next links refreshed from a current
   hippoherd page (they are written by hand and do not update);
-- in hippoherd, `domain` set on JsonHippo's entry in `content/hippos.mjs`, and
+- in hippoherd, `domain` set on Json Hippo's entry in `content/hippos.mjs`, and
   the host added to `ALLOWED` in `website/preview.js`.
