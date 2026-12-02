@@ -345,6 +345,49 @@ you edit the master. Once you edit the rewritten pane yourself, it is left
 alone. Moving back to Off restores its original order — unless you have edited
 it, in which case your edits are kept.
 
+## Find and replace
+
+Ctrl/⌘+F opens a bar at the bottom of the page (in ViewHippo these are in the Edit menu
+too). It finds as you type, starting from the cursor, marks every match, and says which one
+you are at. It searches the Text tab, Schema (read only) and whichever Diff pane you last
+used. On the Tree tab, Find is the filter.
+
+- The arrows, or Enter and Shift+Enter, go to the next and previous match, round the ends.
+  Find Next and Find Previous work with the bar closed too.
+- **Cc** matches case.
+- **.*** takes what you type as a regular expression (JavaScript's), in which `^` and `$`
+  match at each line.
+- Esc closes the bar, leaving the match selected.
+
+**Replace** (Ctrl+H, or ⌥⌘F on a Mac, or the arrow at the left of the bar) adds a second row:
+Replace changes the selected match and goes to the next, Replace All changes every one. With
+`.*`, the replacement can use `$1` and so on for the groups, `$<name>` for a named one, `$&`
+for the match, `$$` for a dollar, and `\n` and `\t`. Undo takes back Replace All in one
+step; in a Diff pane, Undo is in the notice above it.
+
+## When the file changes on disk
+
+In ViewHippo, a file you have open is watched. If another program changes it, a
+notice appears above the tabs. Nothing changes until you choose:
+
+- With no unsaved changes: **Reload** shows the version on disk, keeping your
+  place; **Ignore** leaves things as they are.
+- With unsaved changes that don't clash with it: **Merge** brings the changes on
+  disk into your text, which is then not saved until you save it; **Use Disk**
+  replaces your text; **Keep Mine** keeps it as it is.
+- When the two clash, or either isn't valid JSON, they can't be merged, and the
+  notice says where. **Compare** opens both in Diff, the version on disk on the
+  right; your document is the left pane, so settle it there.
+
+A merge is made line by line and then checked key by key: it is offered only
+when the result is valid JSON holding exactly your changes and theirs. When in
+doubt it is not offered. The order of keys is not part of that check.
+
+Reload, Use Disk and Merge can be undone from the notice. After Ignore, the
+**Sync** button beside the tabs looks at the file again and asks again. Saving
+over a change you have not settled asks first. If the file is deleted or moved,
+the notice says so, and Save puts it back.
+
 ## Keyboard
 
 | Where | Key | Does |
@@ -352,6 +395,11 @@ it, in which case your edits are kept.
 | Text, or a Diff pane | <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Enter</kbd> | Format |
 | Tabs | <kbd>←</kbd> <kbd>→</kbd> | Switch between Tree, Text, Schema and Diff |
 | Diff | <kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>Alt</kbd>+<kbd>↓</kbd> | Previous / next difference |
+| Anywhere | <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>F</kbd> | Find |
+| Anywhere | <kbd>F3</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>G</kbd> | Find next (with <kbd>Shift</kbd>, previous) |
+| Anywhere | <kbd>Ctrl</kbd>+<kbd>H</kbd> (<kbd>⌥</kbd>+<kbd>⌘</kbd>+<kbd>F</kbd> on a Mac) | Replace |
+| Find bar | <kbd>Enter</kbd> / <kbd>Shift</kbd>+<kbd>Enter</kbd> | Next / previous match (in Replace, <kbd>Enter</kbd> replaces) |
+| Find bar | <kbd>Esc</kbd> | Close it |
 | Tree tab | <kbd>/</kbd> | Focus the filter |
 | Filter | <kbd>Enter</kbd> / <kbd>Shift</kbd>+<kbd>Enter</kbd> | Next / previous match |
 | Filter or tree | <kbd>Esc</kbd> | Clear the filter |

@@ -56,6 +56,8 @@ export default [
       "src/js/json-path.js",
       "src/js/tree-search.js",
       "src/js/diff/**/*.js",
+      "src/js/disk/**/*.js",
+      "src/js/find/**/*.js",
       "src/js/lint/**/*.js",
       "src/js/schema/**/*.js",
       "src/js/numbers.js",

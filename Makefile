@@ -38,7 +38,7 @@ HTML      := src/index.html src/docs/index.html site/product-page/jsonhippo.html
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install serve test lint validate check dist clean fixtures screenshots site preview-site
+.PHONY: help install serve debug test lint validate check dist clean fixtures screenshots site preview-site
 
 help:
 	@echo ""
@@ -48,6 +48,7 @@ help:
 	@echo "    help          List these targets (the default)"
 	@echo "    install       Install the dev tooling (npm ci): eslint, html-validate"
 	@echo "    serve         Serve src/ at http://localhost:$(PORT)  (PORT=…)"
+	@echo "    debug         serve, opened in the browser, reloading as src/ changes  (PORT=…)"
 	@echo "    test          Unit tests (node --test, no framework)"
 	@echo "    lint          ESLint over src/js, test and scripts"
 	@echo "    validate      html-validate over the app page and the parked product page"
@@ -77,6 +78,11 @@ install: node_modules
 # so a plain reload always runs the modules on disk, never a cached copy.
 serve:
 	python3 scripts/serve.py $(PORT) "$(SRC_DIR)"
+
+# `serve`, opened in the browser, and reloading the page whenever a file under
+# src/ changes. The reload script is added as pages are served: src/ has none.
+debug:
+	python3 scripts/serve.py --reload --open $(PORT) "$(SRC_DIR)"
 
 test:
 	node --test test/*.test.js

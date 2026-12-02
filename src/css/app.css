@@ -345,12 +345,58 @@ textarea {
   margin-top: 18px;
 }
 
-.jh-tabs {
+.jh-tabbar {
   display: flex;
-  gap: 2px;
+  align-items: center;
   padding: 0 10px;
   background: var(--mantle);
   border-bottom: 1px solid var(--surface-1);
+}
+
+.jh-tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.jh-sync {
+  margin-left: auto;
+}
+
+/* ── The open file changed on disk ──────────────────────────────────────── */
+
+.jh-disk {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--surface-1);
+  background: var(--diff-changed);
+  font-size: 13px;
+}
+
+.jh-disk--info {
+  background: var(--selection);
+}
+
+.jh-disk-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.jh-disk-message {
+  font-weight: 600;
+}
+
+.jh-disk-detail {
+  overflow-wrap: anywhere;
+}
+
+.jh-disk-actions {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  margin-left: auto;
 }
 
 .jh-tab {
@@ -1271,6 +1317,128 @@ textarea {
   max-width: 32ch;
   color: var(--muted);
   font: 12px / 20px var(--mono);
+}
+
+/* ── Find and Replace ───────────────────────────────────────────────────── */
+
+.jh-find {
+  flex: none;
+  padding: 6px 12px;
+  border-top: 1px solid var(--surface-1);
+  background: var(--mantle);
+}
+
+.jh-find[hidden],
+.jh-find-row[hidden] {
+  display: none;
+}
+
+.jh-find-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jh-find-row + .jh-find-row {
+  margin-top: 6px;
+}
+
+.jh-find-toggle,
+.jh-find-indent {
+  flex: none;
+  width: 28px;
+}
+
+.jh-find-toggle .jh-icon {
+  transform: rotate(-90deg);
+}
+
+.jh-find-toggle[aria-expanded="true"] .jh-icon {
+  transform: none;
+}
+
+.jh-find-label {
+  flex: none;
+  width: 68px;
+  color: var(--subtext);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.jh-find-input {
+  flex: 0 1 310px;
+  min-width: 80px;
+  padding: 4px 10px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/20px var(--mono);
+}
+
+.jh-find-input:disabled {
+  opacity: 0.6;
+}
+
+.jh-find-input[aria-invalid="true"] {
+  border-color: var(--error);
+  outline-color: var(--error);
+}
+
+.jh-find-count {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--subtext);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jh-find-count[data-state="error"],
+.jh-find-count[data-state="none"] {
+  color: var(--error);
+}
+
+/* The matches, drawn behind the (transparent) textarea: the line again, unseen,
+   its matches marked. Positioned from js. */
+.jh-find-marks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.jh-find-marks[hidden] {
+  display: none;
+}
+
+.jh-find-line,
+.jh-find-box {
+  position: absolute;
+  color: transparent;
+  font: var(--code-size) / var(--code-line) var(--mono);
+  tab-size: 4;
+  white-space: pre;
+}
+
+.jh-find-mark {
+  border-radius: 2px;
+  background: var(--match);
+  color: transparent;
+}
+
+.jh-find-mark--current {
+  border-radius: 2px;
+  background: var(--match-current);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* A match of nothing: ^, say. */
+.jh-find-mark--empty {
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 /* ── Status bar ─────────────────────────────────────────────────────────── */

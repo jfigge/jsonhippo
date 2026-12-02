@@ -144,8 +144,8 @@ export class StatusBar {
     this.render("diff", `<span class="jh-status-main">${escapeHtml(text)}</span>`);
   }
 
-  /** A parse error in one or both panes; the last good comparison stays on screen. */
-  diffErrors(errors) {
+  /** A parse error in one or both panes; the last good comparison stays on screen, or `byLine` they are compared as text. */
+  diffErrors(errors, { byLine = false } = {}) {
     this.targets.clear();
     let html = "";
     for (const side of ["left", "right"]) {
@@ -156,7 +156,7 @@ export class StatusBar {
       html += `<button type="button" class="jh-status-error" data-jump="${side}" title="Go to the error">${label} — ${escapeHtml(err.toString())}</button>`;
       if (err.hint) html += `<span class="jh-status-hint">${escapeHtml(err.hint)}</span>`;
     }
-    html += '<span class="jh-status-stale">Showing the last comparison until this is fixed.</span>';
+    html += `<span class="jh-status-stale">${byLine ? "Compared line by line until this is fixed." : "Showing the last comparison until this is fixed."}</span>`;
     this.render("error", html);
   }
 }

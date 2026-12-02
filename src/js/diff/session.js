@@ -69,6 +69,18 @@ export function layOut(text, indent = "  ") {
   return ast ? format(ast, { indent }) : text;
 }
 
+/**
+ * Does `text` have to be laid out before it can be compared line by line?
+ * Only when its members share lines. Otherwise it can be shown as written.
+ */
+export function needsLayOut(text) {
+  const { ast } = tryParse(text);
+  if (!ast) return false;
+  const kids = ast.kind === "object" ? ast.entries.map((e) => e.value) : ast.kind === "array" ? ast.items : [];
+  if (kids.length === 0) return false;
+  return kids.some((kid, i) => kid.start.line === (i > 0 ? kids[i - 1].end.line : ast.start.line));
+}
+
 export class DiffSession {
   constructor() {
     this.mode = "off"; // 'left' | 'off' | 'right'

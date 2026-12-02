@@ -2,6 +2,13 @@
 
 One line per commit, newest first.
 
+## Unreleased
+
+- Find, Find Next, Find Previous and Replace, in ViewHippo's Edit menu and on the web: match case, regular expressions
+- `make debug`: the app in the browser, reloading as `src/` changes
+- In ViewHippo, a file changed on disk is noticed: Reload, Merge or Compare, with Undo and Sync
+- Diff no longer reformats the document, and Save from Diff saves what it shows
+
 ## 1.0.0 — 2026-11-30
 
 - Version 1.0.0, and this changelog
