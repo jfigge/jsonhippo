@@ -1,12 +1,12 @@
-# Using JsonHippo
+# Using Json Hippo
 
-JsonHippo is one page with four tabs. **Text** is where JSON goes in and where
+Json Hippo is one page with four tabs. **Text** is where JSON goes in and where
 errors are shown; **Tree** is where you explore it; **Schema** shows a
 **JSON Schema** that describes it; **Diff** compares two documents side by
 side. Valid JSON is also checked for likely mistakes (**warnings**). Everything happens in your browser: nothing you paste or load is
 uploaded anywhere.
 
-JsonHippo opens on the tab you used last — Tree, Text or Schema. Diff starts
+Json Hippo opens on the tab you used last — Tree, Text or Schema. Diff starts
 empty, so it is never the one it opens on.
 
 ## Getting JSON in
@@ -17,7 +17,7 @@ empty, so it is never the one it opens on.
 - The text area always accepts what you give it, valid or not. You have to
   see broken JSON to fix it.
 
-JsonHippo checks the text when you paste, when you press Format or Minify, and
+Json Hippo checks the text when you paste, when you press Format or Minify, and
 400 ms after you stop typing. Above 5 MB it stops checking while you type,
 because the text area itself slows down at that size; the status bar offers
 **Validate now** instead.
@@ -30,7 +30,7 @@ APIs and logs often return JSON as a *string*, with every quote escaped:
 "{\"id\":7,\"tags\":[\"a\",\"b\"]}"
 ```
 
-Paste that and JsonHippo unescapes it and shows the JSON inside. It handles:
+Paste that and Json Hippo unescapes it and shows the JSON inside. It handles:
 
 - **quoted** strings like the one above;
 - **bare** escaped JSON with no outer quotes, as copied out of the middle of a
@@ -93,7 +93,7 @@ Valid JSON gets a summary instead — "Valid JSON — 1,284 keys, depth 7,
 An **error** means "this is not JSON". A **warning** means "this is JSON, but
 look here": something the grammar allows that is almost always a mistake.
 With **Warnings** ticked in the Text toolbar — it is, until you untick it —
-JsonHippo looks for:
+Json Hippo looks for:
 
 | Warning | Example | Why it matters |
 |---|---|---|
@@ -115,7 +115,7 @@ Precision loss in detail:
 - Seventeen-digit numbers such as `0.10000000000000001`, the way C's `%.17g`
   writes them, are flagged too: they read back as `0.1`.
 
-JsonHippo itself never rounds anything — Format and Minify keep every digit as
+Json Hippo itself never rounds anything — Format and Minify keep every digit as
 written. The warning is about what happens to the number elsewhere.
 
 Warnings never get in the way: the tree, Format and everything else work as
@@ -320,7 +320,7 @@ and they are left out of Copy, of a copy or cut you make yourself, and of the
 text carried back to the Text tab.
 
 **Typing into a placeholder turns it into a real line** on the first
-keystroke. JsonHippo indents it like the line opposite and adds the comma the
+keystroke. Json Hippo indents it like the line opposite and adds the comma the
 document will need — on the line above if the new member is now the last one,
 after your text if more follow. Paste the missing member in, pause, and the
 difference disappears.
@@ -347,7 +347,7 @@ it, in which case your edits are kept.
 
 ## Find and replace
 
-Ctrl/⌘+F opens a bar at the bottom of the page (in ViewHippo these are in the Edit menu
+Ctrl/⌘+F opens a bar at the bottom of the page (in View Hippo these are in the Edit menu
 too). It finds as you type, starting from the cursor, marks every match, and says which one
 you are at. It searches the Text tab, Schema (read only) and whichever Diff pane you last
 used. On the Tree tab, Find is the filter.
@@ -367,7 +367,7 @@ step; in a Diff pane, Undo is in the notice above it.
 
 ## When the file changes on disk
 
-In ViewHippo, a file you have open is watched. If another program changes it, a
+In View Hippo, a file you have open is watched. If another program changes it, a
 notice appears above the tabs. Nothing changes until you choose:
 
 - With no unsaved changes: **Reload** shows the version on disk, keeping your
@@ -419,7 +419,7 @@ Clicking the hippo at the top left opens **About**.
 
 ## Error reference
 
-Every error JsonHippo reports, with an example that causes it and how to fix
+Every error Json Hippo reports, with an example that causes it and how to fix
 it. The first ten come from the parser (structure); the last seven from the
 tokenizer (the characters themselves).
 

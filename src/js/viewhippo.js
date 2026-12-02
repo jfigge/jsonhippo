@@ -64,7 +64,7 @@ export function createHippoViewer(app) {
      */
     exportAs(format) {
       if (!FORMATS.writes.includes(format)) {
-        throw new Error(`JsonHippo can't export ${format}; it writes JSON only.`);
+        throw new Error(`Json Hippo can't export ${format}; it writes JSON only.`);
       }
       const text = app.text;
       try {

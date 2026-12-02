@@ -11,13 +11,13 @@
        or style, so the same strict policy applies. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The JsonHippo user guide: pasting and smart paste of escaped JSON, reading an error, warnings, the tree and its filter, JSON Schema inference, comparing two documents, keyboard shortcuts and the error reference.">
+  <meta name="description" content="The Json Hippo user guide: pasting and smart paste of escaped JSON, reading an error, warnings, the tree and its filter, JSON Schema inference, comparing two documents, keyboard shortcuts and the error reference.">
   <meta name="color-scheme" content="light dark">
-  <title>User guide — JsonHippo</title>
+  <title>User guide — Json Hippo</title>
   <link rel="canonical" href="https://hippoherd.com/jsonhippo/docs/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Hippo Herd">
-  <meta property="og:title" content="JsonHippo — user guide">
+  <meta property="og:title" content="Json Hippo — user guide">
   <meta property="og:description" content="Smart paste, reading an error, warnings, the tree and its filter, JSON Schema inference, Diff, keyboard shortcuts and every error code.">
   <meta property="og:url" content="https://hippoherd.com/jsonhippo/docs/">
   <meta name="twitter:card" content="summary">
@@ -36,15 +36,15 @@
 </svg>
 
 <header class="jh-header">
-  <a class="jh-brand" href="../" title="Open JsonHippo">
+  <a class="jh-brand" href="../" title="Open Json Hippo">
     <img class="jh-logo" src="../img/jsonhippo.svg" width="28" height="28" alt="">
-    <span class="jh-name">JsonHippo</span>
+    <span class="jh-name">Json Hippo</span>
   </a>
   <span class="jh-tagline">User guide</span>
   <nav class="jh-header-actions" aria-label="Elsewhere">
     <a class="jh-btn jh-btn--ghost" href="../">
       <svg class="jh-icon" aria-hidden="true"><use href="#jh-i-open-app"/></svg>
-      <span>Open JsonHippo</span>
+      <span>Open Json Hippo</span>
     </a>
     <a class="jh-btn jh-btn--ghost" href="https://hippoherd.com/" title="Hippo Herd">
       <svg class="jh-icon" aria-hidden="true"><use href="#jh-i-home"/></svg>
@@ -81,9 +81,9 @@
 
 <main class="jh-guide-body">
 
-<h1>Using JsonHippo</h1>
+<h1>Using Json Hippo</h1>
 
-<p class="jh-guide-lede">JsonHippo is one page with four tabs. <strong>Text</strong> is where JSON goes
+<p class="jh-guide-lede">Json Hippo is one page with four tabs. <strong>Text</strong> is where JSON goes
 in and where errors are shown; <strong>Tree</strong> is where you explore it;
 <strong>Schema</strong> shows a <strong>JSON Schema</strong> that describes it; <strong>Diff</strong>
 compares two documents side by side.</p>
@@ -91,7 +91,7 @@ compares two documents side by side.</p>
 <p>Valid JSON is also checked for likely mistakes (<strong>warnings</strong>). Everything
 happens in your browser: nothing you paste or load is uploaded anywhere.</p>
 
-<p>JsonHippo opens on the tab you used last — Tree, Text or Schema. Diff starts
+<p>Json Hippo opens on the tab you used last — Tree, Text or Schema. Diff starts
 empty, so it is never the one it opens on.</p>
 
 <!-- ─────────────────────────────────────────────────────────────────────── -->
@@ -106,7 +106,7 @@ empty, so it is never the one it opens on.</p>
     see broken JSON to fix it.</li>
 </ul>
 
-<p>JsonHippo checks the text when you paste, when you press Format or Minify, and
+<p>Json Hippo checks the text when you paste, when you press Format or Minify, and
 400&nbsp;ms after you stop typing. Above 5&nbsp;MB it stops checking while you type,
 because the text area itself slows down at that size; the status bar offers
 <strong>Validate now</strong> instead.</p>
@@ -120,7 +120,7 @@ because the text area itself slows down at that size; the status bar offers
 
 <pre><code>"{\"id\":7,\"tags\":[\"a\",\"b\"]}"</code></pre>
 
-<p>Paste that and JsonHippo unescapes it and shows the JSON inside. It handles:</p>
+<p>Paste that and Json Hippo unescapes it and shows the JSON inside. It handles:</p>
 
 <ul>
   <li><strong>quoted</strong> strings like the one above;</li>
@@ -194,7 +194,7 @@ closed, a second link, <strong>Go to the opener</strong>, jumps to the <code>{</
 <p>An <strong>error</strong> means “this is not JSON”. A <strong>warning</strong> means “this is
 JSON, but look here”: something the grammar allows that is almost always a mistake.
 With <strong>Warnings</strong> ticked in the Text toolbar — it is, until you untick it —
-JsonHippo looks for:</p>
+Json Hippo looks for:</p>
 
 <div class="jh-guide-table">
 <table>
@@ -226,7 +226,7 @@ JsonHippo looks for:</p>
     <code>%.17g</code> writes them, are flagged too: they read back as <code>0.1</code>.</li>
 </ul>
 
-<p>JsonHippo itself never rounds anything — Format and Minify keep every digit as
+<p>Json Hippo itself never rounds anything — Format and Minify keep every digit as
 written. The warning is about what happens to the number elsewhere.</p>
 
 <p>Warnings never get in the way: the tree, Format and everything else work as
@@ -480,7 +480,7 @@ and they are left out of Copy, of a copy or cut you make yourself, and of the
 text carried back to the Text tab.</p>
 
 <p><strong>Typing into a placeholder turns it into a real line</strong> on the first
-keystroke. JsonHippo indents it like the line opposite and adds the comma the
+keystroke. Json Hippo indents it like the line opposite and adds the comma the
 document will need — on the line above if the new member is now the last one,
 after your text if more follow. Paste the missing member in, pause, and the
 difference disappears.</p>
@@ -511,7 +511,7 @@ it, in which case your edits are kept.</p>
 <h2 id="find">Find and replace</h2>
 
 <p><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>F</kbd> opens a bar at the bottom of the page (in
-ViewHippo these are in the <strong>Edit</strong> menu too). It finds as you type, starting
+View Hippo these are in the <strong>Edit</strong> menu too). It finds as you type, starting
 from the cursor, marks every match, and says which one you are at. It searches the
 <strong>Text</strong> tab, <strong>Schema</strong> (read only) and whichever <strong>Diff</strong> pane you last used. On the <strong>Tree</strong> tab, Find is the
 <a href="#filter">filter</a>.</p>
@@ -541,7 +541,7 @@ notice above it.</p>
 <section aria-labelledby="disk">
 <h2 id="disk">When the file changes on disk</h2>
 
-<p>In ViewHippo, a file you have open is watched. If another program changes it,
+<p>In View Hippo, a file you have open is watched. If another program changes it,
 a notice appears above the tabs. Nothing changes until you choose:</p>
 
 <ul>
@@ -606,7 +606,7 @@ header cycles <strong>System → Light → Dark</strong>, and the choice is reme
 this guide follows it too.</p>
 
 <p>Clicking the hippo at the top left opens <strong>About</strong>.
-<strong>Support JsonHippo…</strong> there opens GitHub Sponsors, for anyone who
+<strong>Support Json Hippo…</strong> there opens GitHub Sponsors, for anyone who
 wants to chip in.</p>
 </section>
 
@@ -614,7 +614,7 @@ wants to chip in.</p>
 <section aria-labelledby="error-reference">
 <h2 id="error-reference">Error reference</h2>
 
-<p>Every error JsonHippo reports, with an example that causes it and how to fix
+<p>Every error Json Hippo reports, with an example that causes it and how to fix
 it. The first ten come from the parser (structure); the last seven from the
 tokenizer (the characters themselves).</p>
 

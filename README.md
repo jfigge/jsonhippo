@@ -1,4 +1,4 @@
-# JsonHippo
+# Json Hippo
 
 **A JSON viewer that tells you exactly where it broke.**
 
@@ -62,13 +62,13 @@ build step: the browser loads `src/` as it is.
 | `make clean` | Removes `dist/` and `build/` |
 | `make fixtures` | Writes the large generated test documents to `test/fixtures/large/` |
 | `make screenshots` | Re-captures the product-page screenshots from the real app (needs Chrome) |
-| `make site` | Publishes: runs `check`, then copies the app into a hippoherd checkout's `website/jsonhippo/` (`HIPPOHERD=…`, default `../hippoherd`), and into ViewHippo's input (`VIEWHIPPO_DIR=…`, default that same directory) |
+| `make site` | Publishes: runs `check`, then copies the app into a hippoherd checkout's `website/jsonhippo/` (`HIPPOHERD=…`, default `../hippoherd`), and into View Hippo's input (`VIEWHIPPO_DIR=…`, default that same directory) |
 | `make preview-site` | Serves a copy of the hippoherd site with this build of the app in it, before publishing |
 
 ## Where it runs
 
 Live at **[hippoherd.com/jsonhippo](https://hippoherd.com/jsonhippo/)**. The
-herd's index carries JsonHippo's card, which leads to its page,
+herd's index carries Json Hippo's card, which leads to its page,
 **[hippoherd.com/jsonhippo/about](https://hippoherd.com/jsonhippo/about/)**:
 the features and a **Launch** button that opens the app.
 
@@ -77,21 +77,21 @@ To publish a new version of the web app:
 ```sh
 make site                       # check, then copy dist/ into ../hippoherd/website/jsonhippo/
 cd ../hippoherd
-git add -A website/jsonhippo && git commit -m "JsonHippo: …" && git push
+git add -A website/jsonhippo && git commit -m "Json Hippo: …" && git push
 ```
 
 hippoherd's CI deploys on every push to `main`. The page at `/jsonhippo/about/`
-is hippoherd's, generated from JsonHippo's entry in its `content/hippos.mjs`
+is hippoherd's, generated from Json Hippo's entry in its `content/hippos.mjs`
 (`page` puts it there; `app` names `/jsonhippo/` as the app), so `make site`
 copies around it and never deletes it.
 
-The same `make site` feeds **ViewHippo**, the herd's desktop app, built in
-hippoherd, which hosts JsonHippo alongside the other viewers. Its build
+The same `make site` feeds **View Hippo**, the herd's desktop app, built in
+hippoherd, which hosts Json Hippo alongside the other viewers. Its build
 currently packages `website/jsonhippo/` itself (minus `about/`), so one copy
 serves both and the commit above ships to the app too. `VIEWHIPPO_DIR` names
-where ViewHippo takes the viewer from; set it to another directory and
+where View Hippo takes the viewer from; set it to another directory and
 `make site` mirrors `dist/` there as well. Either way this repository stays the
-source of truth: ViewHippo never holds a copy of the viewer's code of its own.
+source of truth: View Hippo never holds a copy of the viewer's code of its own.
 
 ## How it is built
 
@@ -149,7 +149,7 @@ src/
     theme.js              applies the saved theme before first paint
     util.js
   vendor/jquery.min.js    local fallback for the CDN copy
-  img/                    the JsonHippo mark (SVG, and a 512 px PNG)
+  img/                    the Json Hippo mark (SVG, and a 512 px PNG)
 test/
   *.test.js               tokenizer, parser, parser errors, smart paste,
                           formatter, YAML export, tree search, lint, schema, diff,
