@@ -57,12 +57,13 @@ build step: the browser loads `src/` as it is.
 | `make test` | Unit tests: `node --test`, no framework |
 | `make lint` | ESLint over `src/js`, `test` and `scripts` |
 | `make validate` | html-validate over the app page and the parked product page |
-| `make check` | `lint` + `validate` + `test` |
+| `make check` | `lint` + `validate` + `test`, and the CHANGELOG.md format |
 | `make dist` | Copies `src/` to `dist/`, ready to publish (no bundling) |
 | `make clean` | Removes `dist/` and `build/` |
 | `make fixtures` | Writes the large generated test documents to `test/fixtures/large/` |
 | `make screenshots` | Re-captures the product-page screenshots from the real app (needs Chrome) |
 | `make site` | Publishes: runs `check`, then copies the app into a hippoherd checkout's `website/jsonhippo/` (`HIPPOHERD=…`, default `../hippoherd`), and into View Hippo's input (`VIEWHIPPO_DIR=…`, default that same directory) |
+| `make release VERSION=x.y.z` | Releases: `check`, then CHANGELOG.md's Unreleased lines become that version's section (`scripts/changelog.sh`), `package.json` takes the version, and the commit and tag `vx.y.z` are pushed. hippoherd.com lists the release under "What's changed" |
 | `make preview-site` | Serves a copy of the hippoherd site with this build of the app in it, before publishing |
 
 ## Where it runs
